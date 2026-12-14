@@ -1,4 +1,4 @@
-const CACHE='control-tarjetas-v44-shell';
+const CACHE='control-tarjetas-v45-shell';
 const SHELL=['./index.html','./manifest.json','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'}))))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('control-tarjetas-')&&k!==CACHE).map(k=>caches.delete(k))))));
